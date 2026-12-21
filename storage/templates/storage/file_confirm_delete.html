@@ -1,0 +1,16 @@
+{% extends 'storage/base.html' %}
+
+{% block title %}Удаление файла{% endblock %}
+
+{% block content %}
+<h1>Удалить файл?</h1>
+
+<p>Вы действительно хотите удалить <strong>{{ file.title|default:file.file.name }}</strong>
+({{ file.size_display }})? Действие необратимо.</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn-danger">Удалить</button>
+    <a href="{% url 'file_list' %}">Отмена</a>
+</form>
+{% endblock %}

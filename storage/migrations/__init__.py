@@ -1,0 +1,1 @@
+from django.db import migrations  # noqa: F401  (миграции создаются makemigrations)
